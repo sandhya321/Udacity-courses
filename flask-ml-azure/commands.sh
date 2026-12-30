@@ -50,6 +50,15 @@ az webapp config set \
     --startup-file "gunicorn --bind=0.0.0.0 --timeout 600 app:app" \
     --output none
 
+az webapp config appsettings set \
+    --name "$APP_NAME" \
+    --resource-group "$RESOURCE_GROUP" \
+    --settings \
+        SCM_DO_BUILD_DURING_DEPLOYMENT=true \
+        ENABLE_ORYX_BUILD=true \
+        WEBSITES_PORT=8000 \
+    --output none
+
 zip -q -r "$PACKAGE" app.py requirements.txt Housing_price_model
 
 az webapp deployment source config-zip \
