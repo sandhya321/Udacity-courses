@@ -17,9 +17,8 @@ Pipelines.
   Q1–Q4 year plan with effort and difficulty estimates. Open it in Excel, Google
   Sheets, or another spreadsheet application.
 - [Trello card CSV](./trello-cards.csv) is a starter backlog organized into
-  **To Do**, **In Progress**, and **Done**. A live Trello board has not been
-  created because it requires access to your Trello account. Create those three
-  lists and copy the rows into cards; then add the board URL here.
+  **To Do**, **In Progress**, and **Done**. A public Trello board has not been
+  created; the CSV contains the cards to import.
 
 ## Architecture
 
@@ -79,14 +78,14 @@ workflow.
 
    ```bash
    cd flask-ml-azure
-   ./commands.sh YOUR_APP_NAME
+   ./commands.sh sandhya-housing-api
    ```
 
    The command prints the deployed URL. Optionally provide a resource group,
    location, and runtime as additional arguments:
 
    ```bash
-   ./commands.sh YOUR_APP_NAME Azuredevops eastus "PYTHON|3.11"
+   ./commands.sh sandhya-housing-api Azuredevops eastus "PYTHON|3.11"
    ```
 
 3. In Azure DevOps, create a pipeline from this repository and select
@@ -103,14 +102,13 @@ workflow.
 6. Test the deployed service by setting its base URL:
 
    ```bash
-   APP_URL=https://YOUR_APP_NAME.azurewebsites.net ./make_predict_azure_app.sh
+   APP_URL=https://sandhya-housing-api.azurewebsites.net ./make_predict_azure_app.sh
    ```
 
-Azure configuration and a successful deployment cannot be demonstrated until
-the App Service and service connection have been created in your account.
-Capture the assignment evidence from your own Azure environment: passing
-`make all`, GitHub Actions, Azure Pipeline build/deploy, App Service, prediction
-response, and streamed application logs.
+The app is deployed at
+<https://sandhya-housing-api.azurewebsites.net>. The API responds to prediction
+requests with JSON. A public Trello board link and additional assignment
+screenshots are not included yet.
 
 ## Improvements
 

@@ -40,8 +40,8 @@ flowchart LR
 
 ## Project Estimate
 
-- **Trello board:** Create a public board with To Do, In Progress, and Done lists,
-  then add its URL here.
+- **Trello board:** No public board has been created. The [Trello card CSV](./flask-ml-azure/trello-cards.csv)
+  contains cards for To Do, In Progress, and Done.
 - **Original and final project plan:** [Project plan CSV](./flask-ml-azure/project-plan.csv)
 - The plan includes quarterly and yearly milestones, weekly deliverables,
   estimated hours, and difficulty levels.
@@ -95,15 +95,11 @@ The GitHub Actions workflow runs on pushes and pull requests. It uses Python
 
 ![Passing GitHub Actions build](./github-actions-passing.png)
 
-### Required CI evidence
+### CI evidence
 
-Add the following screenshots before final submission:
-
-- Azure Cloud Shell clone and repository setup
-- `make all` output showing passing Pylint and Pytest results
-- Passing GitHub Actions test run
-
-Store screenshots in `screenshots/` and embed them in this section.
+The GitHub Actions badge and passing-build screenshot are included above.
+Separate Azure Cloud Shell screenshots showing the clone and `make all` output
+are not included.
 
 ## Continuous Delivery
 
@@ -153,19 +149,16 @@ The sample request returned:
 {"prediction":[30.211093795689862]}
 ```
 
-### Required delivery evidence
+### Delivery evidence
 
-Add the following screenshots before final submission:
-
-- Azure App Service Overview page for `sandhya-housing-api`
-- Successful Azure Pipelines build and deployment run
-- Prediction request and JSON response in Azure Cloud Shell
+The app is deployed and the prediction endpoint has been verified. Screenshots
+of the App Service Overview, successful Azure Pipelines deployment, and Cloud
+Shell prediction output are not included.
 
 ## Portfolio Demo
 
-Add a YouTube link for a 1–5 minute, 1080p-or-higher screencast. The video
-must show Azure login, Azure Cloud Shell, GitHub Actions, Azure Pipelines,
-Azure App Service, and a JSON prediction response.
+No screencast is currently available. A project demo video has not been
+recorded or published.
 
 ## Future Improvements
 
