@@ -175,13 +175,17 @@ The sample request returned:
 
 ![Passing local make all tests and successful prediction response from the deployed Azure app](./prediction%20output.png)
 
+![Azure App Service overview showing the running sandhya-housing-api app](./web%20app.png)
+
 ![Successful Azure Pipelines deployment to the App Service](./pipeline.png)
+
+![Successful prediction from Azure Cloud Shell](./cloud%20output.png)
 
 ### Delivery evidence
 
 The app is deployed and the prediction endpoint has been verified. The
-successful Azure Pipelines deployment screenshot is included above. Screenshots
-of the App Service Overview and Cloud Shell prediction output are not included.
+App Service Overview, successful Azure Pipelines deployment, and Cloud Shell
+prediction screenshots are included above.
 
 
 ## Future Improvements
