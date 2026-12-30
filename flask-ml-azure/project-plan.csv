@@ -1,0 +1,17 @@
+Plan,Week,Deliverable,Acceptance criteria,Estimated hours,Difficulty
+Quarter 1,1,Repository setup and scope,"Repository structure, README outline, and acceptance criteria agreed",4,Easy
+Quarter 1,2,Flask inference API,"Health route and prediction route accept the documented feature payload",8,Medium
+Quarter 1,3,Input validation and tests,"Valid, invalid, and multi-row request cases pass",8,Medium
+Quarter 1,4,Local developer workflow,"Makefile installs dependencies and make all passes",4,Easy
+Quarter 1,5,GitHub Actions CI,"Push and pull request run install, lint, and tests",4,Medium
+Quarter 1,6,Azure resources and access,"App Service and Azure DevOps service connection are provisioned",6,Medium
+Quarter 1,7,Azure Pipelines build stage,"Pipeline runs checks and publishes a deployment archive",6,Medium
+Quarter 1,8,Azure deployment stage,"Main-branch pipeline deploys package and starts Gunicorn",8,Hard
+Quarter 1,9,Prediction smoke test,"Deployed endpoint returns a JSON prediction for sample input",4,Medium
+Quarter 1,10,Logs and troubleshooting,"App Service logs are enabled and common failures are documented",4,Medium
+Quarter 1,11,Documentation and evidence,"Setup instructions and required screenshots are captured",6,Medium
+Quarter 1,12,Review and handoff,"Project is reviewed, backlog is updated, and demo is recorded",4,Easy
+Year 1,Q1,Working CI/CD baseline,"Complete the 12-week build, test, and Azure deployment plan",66,Medium
+Year 1,Q2,Production readiness,"Add health checks, dependency updates, and deployment rollback guidance",40,Medium
+Year 1,Q3,Model quality and observability,"Track prediction quality and request latency with appropriate monitoring",48,Hard
+Year 1,Q4,Security and cost review,"Review access, secrets, service configuration, and Azure cost controls",32,Medium

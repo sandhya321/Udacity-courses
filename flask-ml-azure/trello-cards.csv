@@ -1,0 +1,11 @@
+List,Card,Description
+To Do,Provision Azure App Service,"Create the Linux App Service and note the app name and Python runtime."
+To Do,Configure Azure DevOps service connection,"Create a least-privilege Azure Resource Manager service connection and authorize the pipeline."
+To Do,Create Trello board,"Create lists named To Do, In Progress, and Done, then add cards from this CSV."
+To Do,Document Azure setup,"Record project-specific settings and deployment steps without committing credentials."
+To Do,Capture project evidence,"Capture the requested pipeline, test, prediction, and App Service log screenshots."
+In Progress,Implement Flask prediction API,"Validate request features and return JSON predictions from the provided model."
+In Progress,Add GitHub Actions CI,"Run make all on pushes and pull requests that touch the Flask project."
+In Progress,Add Azure Pipelines delivery,"Build and test the app, publish a zip artifact, and deploy main to App Service."
+Done,Add Makefile workflow,"Provide repeatable install, lint, and test targets."
+Done,Add project plan,"Estimate weekly deliverables and quarterly/yearly milestones."
