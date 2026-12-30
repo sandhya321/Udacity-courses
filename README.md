@@ -115,8 +115,15 @@ The GitHub Actions workflow runs on pushes and pull requests. It uses Python
 ### CI evidence
 
 The GitHub Actions badge and passing-build screenshot are included above.
-Separate Azure Cloud Shell screenshots showing the clone and `make all` output
-are not included.
+The following screenshots show the local macOS terminal workflow. They are not
+Azure Cloud Shell evidence; screenshots from Azure Cloud Shell are still needed
+for that rubric item.
+
+![Cloning the Udacity course repository in a local terminal](./cloud%20shell%20clone.png)
+
+![Copying the starter project files into the local project directory](./project%20clone.png)
+
+![Passing local make all output](./makeall.png)
 
 ## Continuous Delivery
 
@@ -166,11 +173,15 @@ The sample request returned:
 {"prediction":[30.211093795689862]}
 ```
 
+![Passing local make all tests and successful prediction response from the deployed Azure app](./prediction%20output.png)
+
+![Successful Azure Pipelines deployment to the App Service](./pipeline.png)
+
 ### Delivery evidence
 
-The app is deployed and the prediction endpoint has been verified. Screenshots
-of the App Service Overview, successful Azure Pipelines deployment, and Cloud
-Shell prediction output are not included.
+The app is deployed and the prediction endpoint has been verified. The
+successful Azure Pipelines deployment screenshot is included above. Screenshots
+of the App Service Overview and Cloud Shell prediction output are not included.
 
 
 ## Future Improvements
