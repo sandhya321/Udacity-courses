@@ -61,10 +61,12 @@ az webapp config appsettings set \
 
 zip -q -r "$PACKAGE" app.py requirements.txt Housing_price_model
 
-az webapp deployment source config-zip \
+az webapp deploy \
     --name "$APP_NAME" \
     --resource-group "$RESOURCE_GROUP" \
-    --src "$PACKAGE" \
+    --src-path "$PACKAGE" \
+    --type zip \
+    --track-status true \
     --output none
 
 APP_URL="https://${APP_NAME}.azurewebsites.net"
