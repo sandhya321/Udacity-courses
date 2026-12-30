@@ -86,16 +86,16 @@ workflow.
    location, and runtime as additional arguments:
 
    ```bash
-   ./commands.sh YOUR_APP_NAME YOUR_RESOURCE_GROUP eastus "PYTHON|3.11"
+   ./commands.sh YOUR_APP_NAME Azuredevops eastus "PYTHON|3.11"
    ```
 
 3. In Azure DevOps, create a pipeline from this repository and select
    [azure-pipelines.yml](./azure-pipelines.yml).
 4. The pipeline YAML uses the Azure Resource Manager service connection named
-   `test_manual` and the App Service named `sandhya-housing-api`. If your
-   connection or app has a different name, update `azureServiceConnection` or
-   `webAppName` in the YAML. Authorize the pipeline to use the service
-   connection. Do not put credentials in this repository.
+   `test` and the App Service named `sandhya-housing-api` in resource
+   group `Azuredevops`. If your connection or app has a different name, update
+   `azureServiceConnection` or `webAppName` in the YAML. Authorize the pipeline
+   to use the service connection. Do not put credentials in this repository.
 5. Run the pipeline. Pushes and pull requests to `main` or `develop-course-2`
    run the Build stage. Successful direct runs on either branch also deploy the
    ZIP artifact. The App Service startup command is configured as Gunicorn

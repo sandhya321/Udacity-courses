@@ -119,14 +119,15 @@ az login
 ./commands.sh sandhya-housing-api
 ```
 
-The resource group and App Service plan are created if they do not exist.
-The script deploys `app.py`, `requirements.txt`, and the model directory as a
-ZIP package.
+The script uses the existing `Azuredevops` resource group by default and creates
+it only if it does not exist. It deploys `app.py`, `requirements.txt`, and the
+model directory as a ZIP package. The app and plan are currently in
+`Azuredevops`.
 
 Azure Pipelines uses [azure-pipelines.yml](./flask-ml-azure/azure-pipelines.yml)
 to test and package the application. Its variables are:
 
-- `azureServiceConnection`: `test_manual` (Azure Resource Manager service connection)
+- `azureServiceConnection`: `test` (Azure Resource Manager service connection)
 - `webAppName`: `sandhya-housing-api`
 
 Do not commit Azure credentials or service connection secrets.
@@ -181,7 +182,7 @@ Stream Azure App Service logs from the project directory:
 ```bash
 az webapp log tail \
   --name sandhya-housing-api \
-  --resource-group sandhya-housing-api-rg
+  --resource-group Azuredevops
 ```
 
 The deployment log should show Gunicorn listening on port 8000 and a successful

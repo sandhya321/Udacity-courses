@@ -16,7 +16,7 @@ pool:
 variables:
   pythonVersion: "3.11"
   projectRoot: "$(Build.SourcesDirectory)/flask-ml-azure"
-  azureServiceConnection: "test_manual"
+  azureServiceConnection: "test"
   webAppName: "sandhya-housing-api"
 
 stages:

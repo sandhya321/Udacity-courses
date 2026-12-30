@@ -16,7 +16,7 @@ if [[ -z "$APP_NAME" ]]; then
 fi
 
 if [[ -z "$RESOURCE_GROUP" ]]; then
-    RESOURCE_GROUP="${APP_NAME}-rg"
+    RESOURCE_GROUP="Azuredevops"
 fi
 
 APP_PLAN="${APP_NAME}-plan"
@@ -24,11 +24,13 @@ PACKAGE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/${APP_NAME}.XXXXXX")"
 PACKAGE="${PACKAGE_DIR}/app.zip"
 trap 'rm -rf "$PACKAGE_DIR"' EXIT
 
-az group create \
-    --name "$RESOURCE_GROUP" \
-    --location "$LOCATION" \
-    --tags project=udacity course=azure-devops \
-    --output none
+if [[ "$(az group exists --name "$RESOURCE_GROUP" --output tsv)" != "true" ]]; then
+    az group create \
+        --name "$RESOURCE_GROUP" \
+        --location "$LOCATION" \
+        --tags project=udacity course=azure-devops \
+        --output none
+fi
 
 az appservice plan create \
     --name "$APP_PLAN" \
