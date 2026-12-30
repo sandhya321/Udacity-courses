@@ -91,10 +91,11 @@ workflow.
 
 3. In Azure DevOps, create a pipeline from this repository and select
    [azure-pipelines.yml](./azure-pipelines.yml).
-4. Configure pipeline variables `azureServiceConnection` (the Azure Resource
-   Manager service connection name) and `webAppName` (the App Service name).
-   Authorize the service connection to the pipeline. Do not put credentials in
-   this repository.
+4. The pipeline YAML uses the Azure Resource Manager service connection named
+   `test_manual` and the App Service named `sandhya-housing-api`. If your
+   connection or app has a different name, update `azureServiceConnection` or
+   `webAppName` in the YAML. Authorize the pipeline to use the service
+   connection. Do not put credentials in this repository.
 5. Run the pipeline. Pull requests and non-main builds run the Build stage;
    successful builds on `main` also deploy the ZIP artifact. The App Service
    startup command is configured as Gunicorn serving `app:app`.

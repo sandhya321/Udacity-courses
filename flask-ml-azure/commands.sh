@@ -2,6 +2,9 @@
 
 set -euo pipefail
 
+# Udacity rubric command (deprecated by Azure CLI; retained for reference):
+# az webapp up -n <your-appservice> --sku B1 --runtime "PYTHON|3.11"
+
 APP_NAME="${1:-}"
 RESOURCE_GROUP="${2:-}"
 LOCATION="${3:-eastus}"
