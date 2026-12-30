@@ -96,9 +96,10 @@ workflow.
    connection or app has a different name, update `azureServiceConnection` or
    `webAppName` in the YAML. Authorize the pipeline to use the service
    connection. Do not put credentials in this repository.
-5. Run the pipeline. Pull requests and non-main builds run the Build stage;
-   successful builds on `main` also deploy the ZIP artifact. The App Service
-   startup command is configured as Gunicorn serving `app:app`.
+5. Run the pipeline. Pushes and pull requests to `main` or `develop-course-2`
+   run the Build stage. Successful direct runs on either branch also deploy the
+   ZIP artifact. The App Service startup command is configured as Gunicorn
+   serving `app:app`.
 6. Test the deployed service by setting its base URL:
 
    ```bash
