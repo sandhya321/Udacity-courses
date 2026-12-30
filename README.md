@@ -187,6 +187,9 @@ The app is deployed and the prediction endpoint has been verified. The
 App Service Overview, successful Azure Pipelines deployment, and Cloud Shell
 prediction screenshots are included above.
 
+## Project Demo
+
+[Watch the project demo on YouTube](https://youtu.be/-EM-8W8Ou3M).
 
 ## Future Improvements
 
