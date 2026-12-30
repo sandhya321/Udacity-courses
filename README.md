@@ -34,18 +34,35 @@ flowchart LR
 - [GitHub Actions workflow](./.github/workflows/python-ci.yml)
 - [Azure Pipelines configuration](./flask-ml-azure/azure-pipelines.yml)
 - [Azure deployment script](./flask-ml-azure/commands.sh)
+- [Azure App Service Bicep template](./flask-ml-azure/infra/app-service.bicep)
 - [Azure prediction script](./flask-ml-azure/make_predict_azure_app.sh)
 - [Project plan](./flask-ml-azure/project-plan.csv)
+- [Original and final project plan workbook](./flask-ml-azure/project-plan-original-final.xlsx)
 - [Trello cards](./flask-ml-azure/trello-cards.csv)
 
 ## Project Estimate
 
-- **Trello board:** No public board has been created. The [Trello card CSV](./flask-ml-azure/trello-cards.csv)
-  contains cards for To Do, In Progress, and Done.
-- **Original and final project plan:** [Project plan CSV](./flask-ml-azure/project-plan.csv)
+- **Trello board:** [Flask ML CI/CD](https://trello.com/b/ocglRZIi/flask-ml-ci-cd)
+  is public and contains To Do, In Progress, and Done lists with the project
+  tasks.
+- **Original and final project plan:** [Project plan workbook](./flask-ml-azure/project-plan-original-final.xlsx)
+  The original sheet preserves the estimate; the final sheet records current
+  completion status and outcomes. The source [CSV](./flask-ml-azure/project-plan.csv)
+  is also included.
 - The plan includes quarterly and yearly milestones, weekly deliverables,
   estimated hours, and difficulty levels.
 - Major backlog cards are available in [trello-cards.csv](./flask-ml-azure/trello-cards.csv).
+
+## Infrastructure and DRY
+
+The Azure CLI script uses named parameters for the app, resource group,
+location, and runtime. The Bicep template declares one App Service plan and one
+web app, each resource type exactly once, and uses parameters and a shared tags
+variable. The Flask API keeps the accepted feature names in one `FEATURES`
+tuple, and the pipeline centralizes its settings in variables. The Bicep
+template's `workerCount` parameter controls App Service plan capacity. A
+resource-loop count is not appropriate here because the deployment provisions
+exactly one plan and one app, not a variable-sized collection.
 
 ## API Request
 
@@ -155,10 +172,6 @@ The app is deployed and the prediction endpoint has been verified. Screenshots
 of the App Service Overview, successful Azure Pipelines deployment, and Cloud
 Shell prediction output are not included.
 
-## Portfolio Demo
-
-No screencast is currently available. A project demo video has not been
-recorded or published.
 
 ## Future Improvements
 
@@ -167,6 +180,11 @@ recorded or published.
 - Move secrets and deployment settings to a secure variable group or Key Vault.
 - Add rollback and deployment-slot support.
 - Add model quality, latency, and request-volume metrics.
+
+The included model was serialized with scikit-learn 1.1.3, while the app uses
+scikit-learn 1.5.1. The deployed prediction currently succeeds but emits a
+version-compatibility warning. Retrain and export the model with the runtime
+dependency versions before using it beyond this educational demo.
 
 ## App Service Logs
 
