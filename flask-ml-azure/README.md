@@ -65,6 +65,8 @@ input returns HTTP 400 with a JSON error.
 
 [![Python application test with Github Actions](https://github.com/sandhya321/Udacity-courses/actions/workflows/python-ci.yml/badge.svg)](https://github.com/sandhya321/Udacity-courses/actions/workflows/python-ci.yml)
 
+![Passing GitHub Actions build](../github-actions-passing.png)
+
 The repository-root workflow at
 [`.github/workflows/python-ci.yml`](../../../../.github/workflows/python-ci.yml)
 runs `make all` on pushes and pull requests that touch this project or its
@@ -72,17 +74,31 @@ workflow.
 
 ## Deploy to Azure App Service
 
-1. Create a Linux Azure App Service that supports Python 3.11.
-2. In Azure DevOps, create a pipeline from this repository and select this
-   project's `azure-pipelines.yml` file.
-3. Configure pipeline variables `azureServiceConnection` (the Azure Resource
+1. Sign in to Azure with `az login` and choose the required subscription.
+2. Deploy an App Service from the project directory:
+
+   ```bash
+   cd flask-ml-azure
+   ./commands.sh YOUR_APP_NAME
+   ```
+
+   The command prints the deployed URL. Optionally provide a resource group,
+   location, and runtime as additional arguments:
+
+   ```bash
+   ./commands.sh YOUR_APP_NAME YOUR_RESOURCE_GROUP eastus "PYTHON|3.11"
+   ```
+
+3. In Azure DevOps, create a pipeline from this repository and select
+   [azure-pipelines.yml](./azure-pipelines.yml).
+4. Configure pipeline variables `azureServiceConnection` (the Azure Resource
    Manager service connection name) and `webAppName` (the App Service name).
    Authorize the service connection to the pipeline. Do not put credentials in
    this repository.
-4. Run the pipeline. Pull requests and non-main builds run the Build stage;
+5. Run the pipeline. Pull requests and non-main builds run the Build stage;
    successful builds on `main` also deploy the ZIP artifact. The App Service
    startup command is configured as Gunicorn serving `app:app`.
-5. Test the deployed service by setting its base URL:
+6. Test the deployed service by setting its base URL:
 
    ```bash
    APP_URL=https://YOUR_APP_NAME.azurewebsites.net ./make_predict_azure_app.sh
@@ -103,3 +119,5 @@ for an educational demonstration, not production decisions. Its serialized
 scikit-learn version is older than the pinned runtime version, so scikit-learn
 emits a compatibility warning when loading it; retrain and export the model
 with the deployment dependency versions before production use.
+
+

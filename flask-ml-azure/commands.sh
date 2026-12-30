@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+APP_NAME="${1:-}"
+RESOURCE_GROUP="${2:-}"
+LOCATION="${3:-eastus}"
+RUNTIME="${4:-PYTHON|3.11}"
+
+if [[ -z "$APP_NAME" ]]; then
+    echo "Usage: ./commands.sh <app-name> [resource-group] [location] [runtime]" >&2
+    exit 1
+fi
+
+if [[ -z "$RESOURCE_GROUP" ]]; then
+    RESOURCE_GROUP="${APP_NAME}-rg"
+fi
+
+APP_PLAN="${APP_NAME}-plan"
+PACKAGE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/${APP_NAME}.XXXXXX")"
+PACKAGE="${PACKAGE_DIR}/app.zip"
+trap 'rm -rf "$PACKAGE_DIR"' EXIT
+
+az group create \
+    --name "$RESOURCE_GROUP" \
+    --location "$LOCATION" \
+    --tags project=udacity course=azure-devops \
+    --output none
+
+az appservice plan create \
+    --name "$APP_PLAN" \
+    --resource-group "$RESOURCE_GROUP" \
+    --location "$LOCATION" \
+    --is-linux \
+    --sku B1 \
+    --tags project=udacity course=azure-devops \
+    --output none
+
+az webapp create \
+    --name "$APP_NAME" \
+    --resource-group "$RESOURCE_GROUP" \
+    --plan "$APP_PLAN" \
+    --runtime "$RUNTIME" \
+    --tags project=udacity course=azure-devops \
+    --output none
+
+az webapp config set \
+    --name "$APP_NAME" \
+    --resource-group "$RESOURCE_GROUP" \
+    --startup-file "gunicorn --bind=0.0.0.0 --timeout 600 app:app" \
+    --output none
+
+zip -q -r "$PACKAGE" app.py requirements.txt Housing_price_model
+
+az webapp deployment source config-zip \
+    --name "$APP_NAME" \
+    --resource-group "$RESOURCE_GROUP" \
+    --src "$PACKAGE" \
+    --output none
+
+APP_URL="https://${APP_NAME}.azurewebsites.net"
+echo "Deployed URL: ${APP_URL}"
